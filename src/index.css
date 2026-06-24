@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-void text-ink font-sans antialiased;
+    background-image: radial-gradient(
+        circle at 15% 0%,
+        rgba(139, 92, 246, 0.08),
+        transparent 40%
+      ),
+      radial-gradient(circle at 100% 20%, rgba(226, 59, 184, 0.06), transparent 35%);
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+  }
+
+  /* slim scrollbars to match the console aesthetic */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a45 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #2a2a45;
+    border-radius: 8px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
+  }
+  .ticker-track {
+    animation: ticker-scroll 18s linear infinite;
+  }
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  .pulse-dot {
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
